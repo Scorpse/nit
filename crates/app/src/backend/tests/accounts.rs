@@ -260,7 +260,7 @@ fn paused_status_shown_per_account() {
     }
     let hhmm = jiff::Timestamp::try_from(until)
         .unwrap()
-        .to_zoned(jiff::tz::TimeZone::system())
+        .to_zoned_datetime(jiff::tz::TimeZone::system())
         .strftime("%H:%M")
         .to_string();
     let (text, tone) = crate::settings_ui::other_account_status(&others[0]);

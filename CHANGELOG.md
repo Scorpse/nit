@@ -8,6 +8,8 @@ While the version is below 1.0, minor versions may contain breaking changes.
 
 ## [Unreleased]
 
+- Updated the `jiff` date and time crate to 1.x; no change in behaviour.
+
 ## [0.1.4] - 2026-11-18
 
 - Replaced the unmaintained `chrono` crate with `jiff` (RUSTSEC-2026-0543); dates and times look the same.

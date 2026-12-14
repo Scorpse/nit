@@ -101,7 +101,7 @@ pub fn format_note(time: &str, what: &str, message: &str) -> String {
 
 /// The local time as RFC 3339 with its UTC offset, to the millisecond.
 fn now_rfc3339() -> String {
-    jiff::Zoned::now()
+    jiff::ZonedDateTime::now()
         .strftime("%Y-%m-%dT%H:%M:%S%.3f%:z")
         .to_string()
 }

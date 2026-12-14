@@ -240,7 +240,7 @@ pub(super) async fn gitlab_connection_summary(p: &GitLabProvider) -> Result<Stri
         Err(e) => format!("listing projects failed: {}", e.user_message()),
     };
     let who = me.login.unwrap_or(me.display_name);
-    let today = jiff::Zoned::now().date();
+    let today = jiff::ZonedDateTime::now().date();
     Ok(match p.token_info().await {
         Ok(info) => gitlab_token_summary(&who, &info, today, &repos),
         Err(e) => format!(
