@@ -475,7 +475,7 @@ pub(super) fn account_card(ui: &mut egui::Ui, state: &mut SettingsState) -> Opti
                         }
                         let (text, tone) = other_account_status(&other);
                         status_line(ui, tone, &text);
-                        let today = jiff::Zoned::now().date();
+                        let today = jiff::ZonedDateTime::now().date();
                         if let Some((warn, tone)) = account_expiry_status(&other, today) {
                             status_line(ui, tone, &warn);
                         }

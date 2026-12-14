@@ -129,7 +129,7 @@ pub const DEMO_GITLAB_USER: &str = "17";
 /// The demo accounts' token expiry: the GitLab token runs out in 9 days (the Accounts card
 /// shows its warning).
 pub fn demo_token_expiry(id: &prcore::model::AccountId) -> Option<jiff::civil::Date> {
-    (id.as_str() == DEMO_GITLAB_ACCOUNT).then(|| jiff::Zoned::now().date() + 9.days())
+    (id.as_str() == DEMO_GITLAB_ACCOUNT).then(|| jiff::ZonedDateTime::now().date() + 9.days())
 }
 
 /// `demo_repo_choices` plus the second account's repositories: its own workspace and one
