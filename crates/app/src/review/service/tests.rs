@@ -757,7 +757,10 @@ fn highlighted_follows_patch_and_is_resent_from_memory() {
         .find(|d| d.status == FileStatus::Modified && !d.binary)
         .unwrap();
     svc.request_patch(m.path.clone(), true);
-    let evs = collect_until(&svc, |e| highlighted_for(e, &m.path).is_some());
+    // The prefetch can highlight this file before its patch is served: wait for both.
+    let evs = collect_until(&svc, |e| {
+        highlighted_for(e, &m.path).is_some() && patch_for(e, &m.path).is_some()
+    });
     let (rows, _) = patch_for(&evs, &m.path).unwrap();
     let pos = |f: &dyn Fn(&ReviewEvent) -> bool| evs.iter().position(f).unwrap();
     assert!(
